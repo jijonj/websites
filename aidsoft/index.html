@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aid Soft LLC — Wings to Vision</title>
+  <meta name="description"
+    content="Aid Soft LLC — Crafting the Digital Future. Software, AI, Cloud, Cybersecurity, and industry solutions." />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #11151d;
+      --soft: #1a2030;
+      --text: #e8edf4;
+      --muted: #a9b3c2;
+      --brand: #6da8ff;
+      --accent: #9dff9a;
+      --border: #1f2533;
+      --radius: 16px;
+      --maxw: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Ubuntu, "Helvetica Neue", Arial;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .container {
+      width: min(100%, var(--maxw));
+      margin-inline: auto;
+      padding: 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .brand .logo {
+      height: 48px;
+    }
+
+    .brand .logo img {
+      height: 100%;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--text);
+    }
+
+    nav a:hover {
+      background: var(--soft);
+      text-decoration: none;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search input {
+      width: 180px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s ease;
+      border-radius: 1px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    @media (max-width: 840px) {
+      .hamburger {
+        display: flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        transform: translateY(-100vh);
+        transition: transform 0.3s ease;
+        z-index: 100;
+      }
+
+      nav.active {
+        transform: translateY(0);
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 16px 24px;
+      }
+
+      nav a {
+        display: block;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+      }
+
+      nav a:last-child {
+        border-bottom: none;
+      }
+
+      .search {
+        display: none;
+      }
+
+      .search input {
+        width: 120px;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      align-items: center;
+      padding-block: 36px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      line-height: 1.15;
+      margin: 8px 0 10px;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--brand), #5b7cff);
+      color: #0b1120;
+      border: none;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #0f1421;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding-block: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* Core values */
+    .values .card {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .values .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .founders {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .founder {
+      text-align: center;
+    }
+
+    .founder img {
+      width: 90px;
+      aspect-ratio: 1;
+      object-fit: cover;
+      margin-inline: auto;
+      border-radius: 999px;
+    }
+
+    .founder .name {
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Projects */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details[open] {
+      outline: 1px solid color-mix(in oklab, var(--brand), #fff 15%);
+    }
+
+    .project-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* Services */
+    .services .card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .services h3 {
+      margin-top: 6px;
+    }
+
+    /* CTA + footer */
+    .cta-banner {
+      background: linear-gradient(135deg, #1b2335, #121a2a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    footer {
+      padding-block: 26px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+
+      .hero,
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-media {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Utilities */
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .spacer {
+      height: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><img src="aidsoft-logo.png" alt="Aid Soft logo" /></div>
+      </div>
+      <nav aria-label="Primary" id="main-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <!-- <li><a href="#projects">Projects</a></li> -->
+          <li><a href="#services">Services</a></li>
+          <!-- <li><a href="#news">News</a></li> -->
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">aid soft – Wings to Vision</div>
+        <h1 id="hero-title">Crafting the Digital Future</h1>
+        <p class="lede">Embark on a journey of innovation with AID SOFT, your trusted partner in cutting-edge IT
+          solutions. Our commitment to excellence propels us to the forefront of the industry, offering a diverse range
+          of services to elevate your business.</p>
+        <div class="cta">
+          <a class="btn primary" href="#services">Our Services</a>
+          <a class="btn" href="#contact">Contact Us</a>
+
+        </div>
+      </div>
+      <video src="video.mp4" controls autoplay muted loop style="border-radius: 12px; width: 100%; height: auto;">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <!-- Core Values -->
+    <section class="values" aria-labelledby="values-title">
+      <h2 id="values-title">Core Values</h2>
+      <div class="spacer"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">In</div>
+          <div>
+            <h3>Innovation</h3>
+            <p class="muted">We are committed to excellence in every aspect of our work, aiming for quality, precision,
+              and continuous improvement.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">Ig</div>
+          <div>
+            <h3>Integrity</h3>
+            <p class="muted">We uphold the highest standards of honesty, transparency, and ethical conduct in all our
+              interactions.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">Co</div>
+          <div>
+            <h3>Collaboration</h3>
+            <p class="muted">We foster a culture of collaboration, valuing diverse perspectives and talents of our team,
+              clients, and partners.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">Ex</div>
+          <div>
+            <h3>Excellence</h3>
+            <p class="muted">We strive for quality, precision, and continuous improvement in every project.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">Ce</div>
+          <div>
+            <h3>Community Engagement</h3>
+            <p class="muted">We support local and global initiatives that drive positive social impact and
+              sustainability.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">Cu</div>
+          <div>
+            <h3>Customer–Centric</h3>
+            <p class="muted">Clients are our priority. We understand challenges and surpass expectations with tailored
+              solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Services highlight -->
+    <section aria-labelledby="ai-title">
+      <div class="grid">
+        <div class="card" style="grid-column: span 2;">
+          <h2 id="ai-title">Aid Soft: AI Services</h2>
+          <p class="muted">Aid Soft’s proficiency in artificial intelligence extends to various domains, demonstrating a
+            commitment to harnessing the power of AI for real-world impact.</p>
+          <p><a class="btn" href="#services">Learn More</a></p>
+        </div>
+        <img src="ai-visualization.jpg" alt="AI visualization" />
+      </div>
+    </section>
+
+    <!-- CTA banner -->
+    <section aria-labelledby="cta-title">
+      <div class="cta-banner">
+        <h2 id="cta-title">Innovate. Thrive. Succeed.</h2>
+        <p class="muted">Join us on a journey where innovation meets practicality, ensuring your business thrives.</p>
+        <div class="row"><a class="btn primary" href="#contact">Contact Us</a></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title" class="about">
+      <div>
+        <h2 id="about-title">About AID SOFT</h2>
+        <p class="muted"><strong>Pioneering Innovation, Driving Excellence</strong></p>
+        <h3>Our Journey</h3>
+        <p>Established with a vision to redefine the digital future, AID SOFT has evolved into a powerhouse of
+          technological expertise. From our inception, we’ve been on a mission to empower businesses with cutting-edge
+          software development, artificial intelligence, cloud solutions, cybersecurity, and industry-specific software
+          services.</p>
+        <p>As the technological landscape evolved, so did AID SOFT. From humble beginnings, we expanded our horizons,
+          embracing new challenges and opportunities. With each project, we honed our skills, learning from experiences
+          and adapting to the dynamic demands of the digital era.</p>
+        <h3>Our Commitment</h3>
+        <p>At the core of AID SOFT is an unwavering commitment to excellence. We strive for perfection in every project,
+          aiming for quality, precision, and continuous improvement. Our dedication extends beyond delivering services;
+          we actively contribute to the community, supporting initiatives that drive positive social impact and
+          sustainability.</p>
+      </div>
+      <div>
+        <img src="team-collaboration.jpg" alt="Team collaborating" />
+        <div class="spacer"></div>
+        <div class="founders">
+          <div class="founder">
+            <img src="naeem.jpeg" alt="Naeem portrait" />
+            <div class="name">Naeem</div>
+            <div class="muted">Co‑Founder</div>
+          </div>
+          <div class="founder">
+            <img src="jijo.png" alt="Jijo portrait" />
+            <div class="name">Jijo</div>
+            <div class="muted">Co‑Founder</div>
+          </div>
+          <div class="founder">
+            <img src="marco.jpeg" alt="Marco portrait" />
+            <div class="name">Marco</div>
+            <div class="muted">Co‑Founder</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (commented out for now)
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="spacer"></div>
+      <details open>
+        <summary>Pulsefeed: The Ultimate News Listing App for Articles, Videos, and Podcasts</summary>
+        <div class="project-media">
+          <img src="https://picsum.photos/seed/pulsefeed1/800/500" alt="Pulsefeed UI mock 1" />
+          <img src="https://picsum.photos/seed/pulsefeed2/800/500" alt="Pulsefeed UI mock 2" />
+        </div>
+        <div class="spacer"></div>
+        <div class="card">
+          <h3>1. What is Pulsefeed?</h3>
+          <p>Pulsefeed is a news listing app designed to aggregate articles, videos, and podcasts under one platform.
+            Built with scalability and ease of use, it combines modern technologies—such as Typesense for search and
+            NoSQL Firestore for storage—to deliver an unmatched user experience.</p>
+          <h3>2. Key Features</h3>
+          <p><strong>Articles:</strong> Smart categorization, filters, and sorting for rapid discovery.</p>
+          <p><strong>Videos:</strong> Trusted sources with advanced search for segments and topics.</p>
+          <p><strong>Podcasts:</strong> Follow top creators across technology, politics, business, and more.</p>
+          <h3>3. Advanced Search with Typesense</h3>
+          <p>Open‑source, typo‑tolerant, and blazing fast search ensures relevant results with minimal effort.</p>
+          <h3>4. Scalable Architecture</h3>
+          <p>Designed to handle surges in traffic without compromising performance.</p>
+          <h3>5. NoSQL Firestore Integration</h3>
+          <ul>
+            <li>High Availability</li>
+            <li>Real‑time Updates</li>
+            <li>Flexible Schema</li>
+          </ul>
+          <h3>7. Multiple Use Cases</h3>
+          <p>Tourism, Automobile News, Crypto News, Local Events, Job Listings, Education, Health & Fitness, Real
+            Estate, Sports, E‑Commerce Deals.</p>
+          <h3>8–9. Why Choose & Final Thoughts</h3>
+          <p>Comprehensive content, seamless search, scalable infrastructure, flexible data, straightforward setup, and
+            versatile applications.</p>
+          <p><em>Ready to Dive In?</em> Start transforming your content experience with Pulsefeed today.</p>
+        </div>
+      </details>
+    </section>
+    -->
+
+    <!-- Services -->
+    <section id="services" class="services" aria-labelledby="services-title">
+      <h2 id="services-title">Our Services</h2>
+      <p class="muted">We specialize in software development, AI solutions, cloud computing, cybersecurity, and
+        industry‑specific software for retail and healthcare.</p>
+      <div class="grid">
+        <div class="card">
+          <img src="software-services.jpg" alt="Software services" />
+          <h3>Software Services</h3>
+          <p class="muted">Tailored software solutions covering a broad spectrum of client use cases.</p>
+        </div>
+        <div class="card">
+          <img src="ai-services.jpg" alt="AI services" />
+          <h3>AI Services</h3>
+          <p class="muted">Harnessing AI for real‑world impact across multiple domains.</p>
+        </div>
+        <div class="card">
+          <img src="mobile-apps.jpg" alt="Mobile apps" />
+          <h3>Mobile Apps</h3>
+          <p class="muted">Intuitive, fast, and rigorously tested mobile applications.</p>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <h3>Diverse Industries, Tailored Solutions</h3>
+      <p class="muted">From healthcare to finance, manufacturing to retail, we blend industry insights with cutting‑edge
+        technology so businesses thrive in their specific landscapes.</p>
+      <div class="grid">
+        <div class="card" style="grid-column: span 2;">
+          <h4>Healthcare software for patient management and telemedicine</h4>
+          <p>Revolutionize healthcare with patient management and telemedicine platforms that ensure seamless, secure,
+            and accessible care from anywhere.</p>
+        </div>
+        <img src="healthcare.jpg" alt="Healthcare technology" />
+      </div>
+    </section>
+
+    <!-- News (placeholder) 
+    <section id="news" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="news-partnerships.jpg" alt="News item 1" />
+          <h3>New Partnerships</h3>
+          <p class="muted">We’ve partnered with leading innovators to accelerate AI adoption.</p>
+        </div>
+        <div class="card">
+          <img src="news-product-update.jpg" alt="News item 2" />
+          <h3>Product Update</h3>
+          <p class="muted">Major improvements to our cloud orchestration toolkit.</p>
+        </div>
+        <div class="card">
+          <img src="news-community.jpg" alt="News item 3" />
+          <h3>Community</h3>
+          <p class="muted">Supporting STEM initiatives for underrepresented communities.</p>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact Us</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Aid Soft Technologies LLC</h3>
+          <p>Austin, Texas</p>
+          <p>Email: <a href="mailto:info@aidsoft.com">info@aidsoft.com</a></p>
+        </div>
+        <!-- <form class="card" onsubmit="event.preventDefault(); alert('Thanks! We\'ll be in touch.');">
+          <label>Name<br /><input required name="name"
+              style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--text)" /></label>
+          <div class="spacer"></div>
+          <label>Email<br /><input required type="email" name="email"
+              style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--text)" /></label>
+          <div class="spacer"></div>
+          <label>Message<br />
+            <textarea required name="msg" rows="4"
+              style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--text)"></textarea>
+          </label>
+          <div class="spacer"></div>
+          <button class="btn primary" type="submit">Send Message</button>
+        </form> -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container row" style="justify-content: space-between;">
+      <div>© <span id="year"></span> Aid Soft LLC — Wings to Vision</div>
+      <div class="row" role="navigation" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <!-- <a href="#projects">Projects</a> -->
+        <a href="#services">Services</a>
+        <!-- <a href="#news">News</a> -->
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Small enhancements: smooth scroll and dynamic year
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hamburger menu functionality
+    const hamburger = document.getElementById('hamburger-btn');
+    const nav = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+
+      // Update aria-expanded for accessibility
+      const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', !isExpanded);
+    });
+
+    // Close menu when clicking on a nav link
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !nav.contains(e.target)) {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+
+</html>
